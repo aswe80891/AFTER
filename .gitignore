@@ -1,0 +1,4 @@
+node_modules/
+world-state.json
+world-state.json.tmp
+.env

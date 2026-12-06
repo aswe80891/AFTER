@@ -1,0 +1,1 @@
+{"name":"after-test","version":"0.11.0","private":true,"scripts":{"start":"node server.js","test":"node test.js && node field-test.js && node recon-test.js && node solve-test.js"},"engines":{"node":"22.x"}}
