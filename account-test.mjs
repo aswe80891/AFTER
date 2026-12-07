@@ -1,0 +1,17 @@
+import assert from 'node:assert/strict';
+import G from './engine.js';
+import {advance} from './supabase/functions/after-game/world.mjs';
+const state={state:G.fresh(),accounts:{}};
+const a='11111111-1111-4111-8111-111111111111', b='22222222-2222-4222-8222-222222222222';
+let n=0; const newId=()=>`char-${++n}`;
+const act=(u,action,data={})=>advance(G,state,u,action,data,newId);
+assert.equal(act(a,'view').view.me,null);
+const char={name:'테스터',age:'24',gender:G.genders[0],job:G.jobs[0]};
+const c=act(a,'create',char).view.me;
+assert.equal(c.prologueDone,false);assert.throws(()=>act(a,'create',char));assert.throws(()=>act(a,'location',{location:'연구실'}));
+act(a,'prologueComplete');assert.equal(act(a,'view').view.me.prologueDone,true);
+act(a,'location',{location:'연구실'});assert.equal(act(a,'view').view.me.location,'연구실');
+assert.equal(act(b,'view',{id:c.id}).view.me,null);assert.throws(()=>act(b,'location',{id:c.id,location:'의료소'}));
+const restored=JSON.parse(JSON.stringify(state));assert.equal(advance(G,restored,a,'view',{},newId).view.me.id,c.id);assert.equal(advance(G,restored,a,'view',{},newId).view.me.location,'연구실');
+assert.throws(()=>act(a,'delete',{confirm:false,name:c.name}));assert.equal(act(a,'view').view.me.id,c.id);
+console.log('PASS: account mapping, duplicate character rejection, prologue persistence, account isolation, serialized restore, deletion confirmation');
