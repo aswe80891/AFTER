@@ -1,0 +1,13 @@
+import assert from 'node:assert/strict';
+import {registration,loginCredentials,normalizeUsername} from './auth-rules.mjs';
+assert.equal(normalizeUsername(' Player_1 '),'player_1');
+for(const v of ['a','abc@def','홍길동','a.b.c','__proto__!','a'.repeat(21)])assert.throws(()=>normalizeUsername(v));
+const input={username:'Player_1',password:'LongPass123!',passwordConfirm:'LongPass123!'};
+assert.equal(registration(input).email,'player_1@after-id.example.com');
+assert.throws(()=>registration({...input,passwordConfirm:'different'}),/일치/);
+assert.throws(()=>registration({...input,password:'short',passwordConfirm:'short'}));
+assert.throws(()=>registration({...input,password:'가'.repeat(25),passwordConfirm:'가'.repeat(25)}));
+assert.deepEqual(loginCredentials({...input,mode:'login'}),{email:'player_1@after-id.example.com',password:input.password});
+assert.deepEqual(loginCredentials({mode:'legacy',email:'old@example.com',password:'old'}),{email:'old@example.com',password:'old'});
+assert.throws(()=>loginCredentials({mode:'legacy',email:'player_1@after-id.example.com',password:'old'}));
+console.log('PASS: username normalization, confirmation, invalid inputs, password byte limit, legacy identity');

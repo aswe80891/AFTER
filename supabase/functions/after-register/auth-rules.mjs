@@ -1,0 +1,6 @@
+// Shared validation for the browser-facing server and registration function.
+export const ACCOUNT_DOMAIN='after-id.example.com';
+export function normalizeUsername(value){if(typeof value!=='string')throw Error('아이디를 입력하세요.');const id=value.trim().toLowerCase();if(!/^[a-z0-9_]{4,20}$/.test(id))throw Error('아이디는 영문, 숫자, 밑줄 4~20자로 입력하세요.');return id;}
+export function validatePassword(value){if(typeof value!=='string'||Array.from(value).length<8||new TextEncoder().encode(value).length>72)throw Error('비밀번호는 8자 이상, UTF-8 기준 72바이트 이하로 입력하세요.');return value;}
+export function registration(data){const username=normalizeUsername(data.username);const password=validatePassword(data.password);if(data.passwordConfirm!==password)throw Error('비밀번호가 일치하지 않습니다.');return {username,password,email:username+'@'+ACCOUNT_DOMAIN};}
+export function loginCredentials(data){if(typeof data.password!=='string'||!data.password||data.password.length>256)throw Error('비밀번호를 확인하세요.');let email;if(data.mode==='legacy'){if(typeof data.email!=='string'||!/^\S+@\S+\.\S+$/.test(data.email.trim())||data.email.length>254||data.email.trim().toLowerCase().endsWith('@'+ACCOUNT_DOMAIN))throw Error('기존 이메일 계정 주소를 확인하세요.');email=data.email.trim();}else email=normalizeUsername(data.username)+'@'+ACCOUNT_DOMAIN;return {email,password:data.password};}

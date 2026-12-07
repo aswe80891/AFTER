@@ -3,6 +3,11 @@ const http=require('node:http'),fs=require('node:fs'),path=require('node:path');
 const PORT=Number(process.env.PORT)||8080;
 const base=process.env.SUPABASE_URL||'https://hixkdngmgcjkpupwzlev.supabase.co';
 const key=process.env.SUPABASE_PUBLISHABLE_KEY;
+const gateway=process.env.AFTER_REGISTRATION_GATEWAY;
+const rules=import('./auth-rules.mjs');
+// Bounded global registration budget; only the private gateway may call the admin endpoint.
+let signupWindow=0,signupCount=0;
+function signupAllowed(){const now=Date.now();if(now-signupWindow>=600000){signupWindow=now;signupCount=0;}return ++signupCount<=30;}
 const staticFiles={'/':'index.html','/index.html':'index.html','/puzzles.js':'puzzles.js','/engine.js':'engine.js','/client.js':'client.js'};
 function json(res,code,body){res.writeHead(code,{'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store','X-Content-Type-Options':'nosniff'});res.end(JSON.stringify(body));}
 async function body(req){let raw='';for await(const ch of req){raw+=ch;if(raw.length>500000)throw Error('요청 크기 초과');}return JSON.parse(raw||'{}');}
@@ -13,11 +18,20 @@ const server=http.createServer(async(req,res)=>{const u=new URL(req.url,'http://
   const h={'apikey':key,'Content-Type':'application/json'};
   if(u.pathname==='/api/auth'&&req.method==='POST'){
    const b=await body(req);let endpoint,payload;
-   if(b.mode==='login'||b.mode==='signup'){
-    if(typeof b.email!=='string'||typeof b.password!=='string'||b.email.length>254||b.password.length>256)return json(res,400,{error:'이메일 또는 비밀번호를 확인하세요.'});
-    endpoint=b.mode==='signup'?'/auth/v1/signup':'/auth/v1/token?grant_type=password';payload={email:b.email.trim(),password:b.password};
+   const {registration,loginCredentials}=await rules;
+   if(b.mode==='signup'){
+    let data;try{data=registration(b);}catch(e){return json(res,400,{error:e.message});}
+    if(!gateway)return json(res,503,{error:'아이디 가입 서버 설정이 완료되지 않았습니다.'});
+    if(!signupAllowed())return json(res,429,{error:'가입 요청이 너무 많습니다. 잠시 후 다시 시도하세요.'});
+    const created=await proxy(base+'/functions/v1/after-register',{method:'POST',headers:{...h,'x-after-registration-gateway':gateway},body:JSON.stringify({username:data.username,password:data.password,passwordConfirm:b.passwordConfirm})});
+    if(!created.ok){const err=await created.json().catch(()=>({}));return json(res,created.status,{error:err.error||'가입에 실패했습니다.'});}
+    // Account is already created; if session creation fails, allow normal login rather than retrying registration.
+    return json(res,201,{registered:true});
+   }else if(b.mode==='login'||b.mode==='legacy'){
+    try{payload=loginCredentials(b);}catch(e){return json(res,400,{error:e.message});}
+    endpoint='/auth/v1/token?grant_type=password';
    }else if(b.mode==='refresh'&&typeof b.refresh_token==='string'){endpoint='/auth/v1/token?grant_type=refresh_token';payload={refresh_token:b.refresh_token};}else return json(res,400,{error:'잘못된 인증 요청'});
-   const r=await proxy(base+endpoint,{method:'POST',headers:h,body:JSON.stringify(payload)});const j=await r.json();if(!r.ok)return json(res,r.status,{error:b.mode==='refresh'?'로그인이 만료되었습니다.':(j.msg||j.message||'로그인 또는 가입에 실패했습니다.')});
+   const r=await proxy(base+endpoint,{method:'POST',headers:h,body:JSON.stringify(payload)});const j=await r.json();if(!r.ok)return json(res,r.status,{error:b.mode==='refresh'?'로그인이 만료되었습니다.':(r.status===429?'로그인 요청이 너무 많습니다. 잠시 후 다시 시도하세요.':'아이디 또는 비밀번호를 확인하세요.')});
    return json(res,200,{access_token:j.access_token,refresh_token:j.refresh_token,expires_at:j.expires_at,confirmation_required:!j.access_token});
   }
   if(u.pathname==='/api/logout'&&req.method==='POST'){
