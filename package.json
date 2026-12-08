@@ -1,10 +1,10 @@
 {
   "name": "after-test",
-  "version": "0.21.0",
+  "version": "0.22.0",
   "private": true,
   "scripts": {
     "start": "node server.js",
-    "test": "node test.js && node field-test.js && node recon-test.js && node solve-test.js && node entry-test.js && node motion-test.js && node save-test.js && node account-test.mjs && node encounter-test.js && node auth-test.mjs && node v021-test.js"
+    "test": "node test.js && node field-test.js && node recon-test.js && node solve-test.js && node entry-test.js && node motion-test.js && node save-test.js && node account-test.mjs && node encounter-test.js && node auth-test.mjs && node v021-test.js && node v022-test.js"
   },
   "engines": {
     "node": "22.x"
