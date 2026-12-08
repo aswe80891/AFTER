@@ -3,6 +3,6 @@ services:
     name: after-test
     runtime: node
     plan: free
-    buildCommand: npm ci
+    buildCommand: npm ci && npm test
     startCommand: npm start
     healthCheckPath: /
