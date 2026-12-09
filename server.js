@@ -8,7 +8,7 @@ const rules=import('./auth-rules.mjs');
 // Bounded global registration budget; only the private gateway may call the admin endpoint.
 let signupWindow=0,signupCount=0;
 function signupAllowed(){const now=Date.now();if(now-signupWindow>=600000){signupWindow=now;signupCount=0;}return ++signupCount<=30;}
-const staticFiles={'/':'index.html','/index.html':'index.html','/puzzles.js':'puzzles.js','/engine.js':'engine.js','/client.js':'client.js','/preview-pc':'preview-pc.html','/preview-pc.html':'preview-pc.html','/preview-pc-v2':'preview-pc-v2.html','/preview-pc-v2.html':'preview-pc-v2.html'};
+const staticFiles={'/':'index.html','/index.html':'index.html','/puzzles.js':'puzzles.js','/engine.js':'engine.js','/client.js':'client.js','/preview-pc':'preview-pc.html','/preview-pc.html':'preview-pc.html','/preview-pc-v2':'preview-pc-v2.html','/preview-pc-v2.html':'preview-pc-v2.html','/preview-pc-compare':'preview-pc-compare.html','/preview-pc-compare.html':'preview-pc-compare.html'};
 function json(res,code,body){res.writeHead(code,{'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store','X-Content-Type-Options':'nosniff'});res.end(JSON.stringify(body));}
 async function body(req){let raw='';for await(const ch of req){raw+=ch;if(raw.length>500000)throw Error('요청 크기 초과');}return JSON.parse(raw||'{}');}
 async function proxy(url,opts){return fetch(url,{...opts,signal:AbortSignal.timeout(25000)});}
@@ -46,6 +46,6 @@ const server=http.createServer(async(req,res)=>{const u=new URL(req.url,'http://
   return json(res,404,{error:'경로가 없습니다.'});
  }
  const file=staticFiles[u.pathname];if(!file||req.method!=='GET'){res.writeHead(404);return res.end('Not found');}
- res.writeHead(200,{'Content-Type':file.endsWith('.js')?'text/javascript; charset=utf-8':'text/html; charset=utf-8','Cache-Control':'no-cache','X-Content-Type-Options':'nosniff','Referrer-Policy':'no-referrer',...((file==='preview-pc.html'||file==='preview-pc-v2.html')?{'Content-Security-Policy':"sandbox allow-scripts; default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:"}:{})});fs.createReadStream(path.join(__dirname,file)).pipe(res);
+ res.writeHead(200,{'Content-Type':file.endsWith('.js')?'text/javascript; charset=utf-8':'text/html; charset=utf-8','Cache-Control':'no-cache','X-Content-Type-Options':'nosniff','Referrer-Policy':'no-referrer',...((file==='preview-pc.html'||file==='preview-pc-v2.html'||file==='preview-pc-compare.html')?{'Content-Security-Policy':"sandbox allow-scripts; default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:"}:{})});fs.createReadStream(path.join(__dirname,file)).pipe(res);
  }catch(e){json(res,503,{error:'서버 요청을 완료하지 못했습니다. 저장 상태를 확인한 뒤 재시도하세요.'});}});
 server.listen(PORT,'0.0.0.0',()=>console.log('AFTER 온라인 서버 '+PORT));

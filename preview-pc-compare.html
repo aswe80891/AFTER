@@ -1,0 +1,206 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>AFTER · PC 레이아웃 4종 비교</title><style>
+*{box-sizing:border-box}body{margin:0;background:#0c1217;color:#e6eef1;font:16px 'NanumSquare','Malgun Gothic',Arial,sans-serif}#game{position:relative;width:100vw;height:100vh;min-height:540px;overflow:hidden;background:#101a21}button,input{font:inherit;color:inherit}button{cursor:pointer;background:#24353e;border:1px solid #4a6675;border-radius:4px;padding:10px 15px}button:hover{background:#375768;border-color:#bbdce3}header{height:66px;position:absolute;inset:0 0 auto;display:flex;align-items:center;gap:24px;padding:0 26px;background:#151f27;border-bottom:1px solid #394d59;z-index:2}.brand{font-size:32px;font-weight:900;letter-spacing:4px}.muted{color:#aabac5}.right{margin-left:auto}.online{color:#9bd3b3;font-size:14px}.map{position:absolute;inset:66px 0 76px;width:100%;height:calc(100% - 142px)}.facility{cursor:pointer;outline:none}.facility:hover .roof,.facility:focus .roof{fill:#4c6f7d;stroke:#d1f5ff;stroke-width:3}.profile,.mission,.chat{position:absolute;z-index:2;background:#111c24f0;border:1px solid #435966;box-shadow:0 8px 32px #0003}.profile{top:94px;left:28px;width:250px;padding:20px;border-left:3px solid #98cbd7}.identity{display:flex;gap:15px;align-items:center;margin-bottom:24px}.portrait{width:68px;height:76px;background:#293e4a;border:1px solid #526f7c;display:grid;place-items:center}.name{font-size:24px;font-weight:bold;margin:5px 0}.small{font-size:13px}.stat{display:flex;justify-content:space-between;margin:14px 0 6px;font-size:15px}.bar{height:5px;background:#334650}.bar span{display:block;height:100%}.mission{top:94px;right:28px;width:236px;padding:20px;border-top:2px solid #829eb3}.mission h2{font-size:18px;margin:0 0 20px}.mission h3{margin:0 0 8px;font-size:21px}.mission button{width:100%;margin-top:19px}.chat{left:28px;bottom:102px;width:380px;padding:16px}.chat.wide{width:650px}.chathead{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #3b505c;padding-bottom:9px}.chathead button{padding:4px 9px;font-size:13px}.log{height:104px;overflow:auto;font-size:15px;line-height:1.55}.chat.wide .log{height:230px}.log p{margin:9px 0}.chat form{display:flex;gap:8px}.chat input{min-width:0;flex:1;background:#202f39;border:1px solid #4e6673;padding:10px}nav{position:absolute;bottom:0;left:0;right:0;height:76px;display:flex;gap:12px;align-items:center;justify-content:center;background:#141f27f8;border-top:1px solid #465f6d;z-index:3}nav button{height:49px;min-width:108px;display:flex;gap:9px;align-items:center;justify-content:center}nav .primary{background:#b4d4df;color:#12212b;font-weight:bold;min-width:160px;border-color:#c2e0e8}.hint{position:absolute;bottom:100px;right:30px;color:#b8ced8;font-size:14px}#window{display:none;position:absolute;top:16%;left:30%;right:21%;bottom:20%;background:#17252dfc;border:1px solid #86acbd;z-index:5;box-shadow:0 12px 55px #0009}#window.open{display:flex;flex-direction:column}.winhead{padding:17px 22px;display:flex;align-items:center;justify-content:space-between;font-size:22px;font-weight:bold;background:#2a414e}.winbody{padding:22px;overflow:auto}.entry{display:flex;align-items:center;justify-content:space-between;padding:18px 0;border-bottom:1px solid #3b505b}.entry p{margin:6px 0;font-size:14px;color:#b1c0c9}@media(max-width:900px){#game{min-width:1080px;min-height:650px}.profile{width:210px;left:20px}.mission{width:200px;right:20px}.chat{width:315px;left:20px}nav button{min-width:90px}nav .primary{min-width:130px}}
+
+
+/* PC A+C / readability revision */
+body{font-family:system-ui,-apple-system,'Malgun Gothic',sans-serif;font-size:17px;color:#f0f4f7}
+#game{background:#101920}
+header{height:68px;background:#17232b;gap:20px;border-bottom-color:#52616a}
+.brand{font-size:30px;letter-spacing:2px}
+header #location{font-weight:750;font-size:20px}
+.muted,.small{color:#bdc9d1}.small{font-size:15px}
+.online{font-size:15px;color:#a8d9be}
+button{font-weight:650;line-height:1.2;min-height:44px;background:#2a3b46;border-color:#68808f;color:#f5f8fa}
+button:hover,button:focus-visible{background:#3a5969;outline:2px solid #c6e8ef;outline-offset:2px}
+button:disabled{background:#28323a;color:#a6afb6;border-color:#52616a;cursor:not-allowed;outline:none}
+.map{inset:68px 0 82px;height:calc(100% - 150px)}
+.profile,.mission,.chat{background:#18252efc;border:1px solid #526875;border-radius:8px;box-shadow:0 5px 22px #0005}
+.profile{top:88px;left:24px;width:264px;padding:17px;border-left:3px solid #b0d9e3}
+.identity{gap:14px;margin-bottom:17px}.portrait{width:66px;height:72px;flex-shrink:0}
+.name{font-size:26px;line-height:1.25}.stat{font-size:17px;margin:12px 0 7px}.bar{height:7px;border-radius:4px;overflow:hidden;background:#43535e}
+.profile .stat b{font-size:16px;font-variant-numeric:tabular-nums}
+.mission{top:88px;right:24px;width:248px;padding:18px;border-top:3px solid #b0d9e3}
+.mission h2{font-size:17px;color:#c0cdd5;margin:0 0 13px;font-weight:600}
+.mission h3{font-size:25px;line-height:1.25;margin-bottom:7px}
+.mission .stat b{font-size:23px;color:#d5edf3;line-height:1}
+.mission button{margin-top:17px;background:#304955}
+.chat{left:24px;bottom:98px;width:405px;padding:16px}
+.chathead{font-size:18px;padding-bottom:8px}
+.chathead button{min-height:36px;font-size:15px}
+.log{height:108px;font-size:17px;line-height:1.6;scrollbar-color:#6a8796 #1a2932}
+.log p{margin:8px 0;overflow-wrap:anywhere}
+.chat.wide{width:720px}.chat.wide .log{height:240px}
+.chat input{min-height:46px;font-size:16px;border-color:#708792;background:#111e27;border-radius:4px}
+.chat input::placeholder{color:#aebdc7}.chat form button{background:#b6d8e2;color:#13252f;min-width:68px}
+nav{height:82px;gap:12px;background:#17232b;border-top:1px solid #637986;padding:10px 22px}
+nav button{min-width:120px;height:54px;font-size:17px;border-radius:5px;white-space:nowrap}
+nav .primary{min-width:194px;background:#c0e0e8;color:#13252e;border-color:#d6f0f4;font-size:19px}
+nav .primary:hover{background:#e0f1f5}
+.hint{color:#cedae2;background:#15232b;padding:8px 12px;border-radius:4px;bottom:101px;font-size:15px;right:24px}
+#window{left:30%;right:20%;top:14%;bottom:15%;border-radius:8px;overflow:hidden;background:#1a2933;box-shadow:0 14px 65px #000b}
+.winhead{background:#293e4a;font-size:25px;padding:14px 22px}
+.winhead button{font-size:24px;width:48px;height:48px;padding:0}
+.winbody{padding:20px 24px;font-size:18px}
+.entry{gap:15px;padding:19px 0}.entry p{font-size:16px;line-height:1.5;color:#c4d1d8}.entry button{min-width:88px}
+.facility .siteplate{fill:#182831;stroke-width:1.8}
+.facility:hover .siteplate,.facility:focus .siteplate{fill:#36515e;stroke:#d6f2f6}
+.facility .sitetitle{font-size:24px;fill:#f6f9fb;paint-order:stroke;stroke:#182831;stroke-width:1px;font-weight:800}
+.facility .sitedesc{font-size:16px;fill:#d0dde4}
+.facility.selected .siteplate{fill:#304b57;stroke:#ddf1f5;stroke-width:2.5}
+.facility.selected .roof{stroke:#ddf1f5;stroke-width:2.5}
+@media(max-height:750px) and (pointer:fine){.profile{padding:13px}.identity{margin-bottom:11px}.stat{margin:7px 0 5px}.chat{width:360px;padding:12px}.log{height:75px}.chat.wide .log{height:160px}.mission{padding:14px}}
+@media(max-width:1150px) and (pointer:fine){.profile{width:228px;left:14px}.mission{width:208px;right:14px}.chat{width:340px;left:14px}nav{gap:6px}nav button{min-width:100px;font-size:16px}nav .primary{min-width:150px;font-size:17px}}
+
+/* Independent, fixed PC artboard; wrapper fits a mobile browser without altering PC proportions. */
+html,body{margin:0;min-width:0;background:#0d141b}
+body{font:15px system-ui,-apple-system,'Malgun Gothic',sans-serif}
+#compare{position:sticky;top:0;z-index:20;background:#202e38;color:#f1f5f8;padding:12px 16px;border-bottom:1px solid #536876}
+#compare .comparehead{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 10px}
+#compare strong{font-size:17px}
+#compare .choices{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+#compare button{font:inherit;min-height:42px;padding:8px 10px;border-radius:5px;white-space:normal;line-height:1.3}
+#compare .choice[aria-pressed="true"]{background:#c0e0e8;color:#13252e;border-color:#d6f0f4}
+#compare .description{margin:9px 0 0;color:#d1dee5;line-height:1.5;font-size:14px}
+#compare .zoomtools{display:flex;gap:5px;align-items:center}
+#compare .zoomtools button{min-height:36px}
+#viewport{overflow:auto;width:100%;min-height:0}
+#scaled{position:relative;margin:0 auto;overflow:hidden}
+#game{width:1440px!important;height:810px!important;min-width:1440px!important;min-height:810px!important;max-width:none;transform-origin:top left;position:absolute;left:0;top:0;overflow:hidden;font-size:16px;background:#101b23}
+#game header{height:62px;padding:0 24px;gap:16px;z-index:6;background:#182630;border-bottom:1px solid #415660}
+#game header .brand{font-size:27px}#game header #location{font-size:17px}#game header .online{font-size:14px}
+#game header button{min-height:38px;padding:7px 14px}
+#game .profile,#game .mission,#game .chat{background:#192730;border-color:#3c505c;border-radius:5px;box-shadow:none;z-index:2;padding:17px}
+#game .profile .small,#game .mission .small{font-size:14px}
+#game .identity{gap:12px;margin-bottom:12px}
+#game .portrait{width:62px;height:69px}
+#game .name{font-size:22px}
+#game .stat{font-size:15px;margin:10px 0 5px}
+#game .profile .stat b{font-size:15px}
+#game .bar{height:5px}
+#game .money{margin-top:15px!important;padding-top:12px!important}
+#game .mission h2{font-size:15px;margin:0 0 8px;color:#c5d2da}
+#game .mission h3{font-size:20px;margin:0 0 5px}
+#game .mission .stat b{font-size:18px}
+#game .mission button{margin-top:12px;min-height:40px}
+#game .chathead{font-size:17px;padding-bottom:10px}
+#game .chathead button{font-size:14px;min-height:36px}
+#game .log{font-size:16px;line-height:1.6}
+#game .log p{margin:10px 0}
+#game .chat input{min-height:44px}
+#game .chat form button{min-height:44px}
+#game .hint{display:none}
+#game .map{position:absolute;height:auto;width:auto;overflow:hidden;display:block}
+#game nav{position:absolute;left:0;right:0;top:auto;bottom:0;height:72px;gap:10px;z-index:6}
+#game nav button{font-size:16px;min-width:116px;height:48px}
+#game nav .primary{min-width:178px;font-size:17px}
+#game #window{left:410px;right:350px;top:118px;bottom:122px;z-index:9}
+#game #window .winhead{font-size:23px}
+#game .facility .sitetitle{font-size:24px}
+#game .facility .sitedesc{font-size:15px}
+#game .maptitle{font-size:20px;font-weight:700;fill:#e0ebf1}
+#game .mapcaption{position:absolute;color:#b2c3cd;font-size:14px;pointer-events:none;z-index:1}
+#game .chat.wide{z-index:7;box-shadow:0 6px 30px #0009}
+#game .chat.wide .log{height:240px}
+#game .chat .log{overflow:auto}
+/* A: separated three-zone HUD: stable peripheral information, unobstructed map */
+#game[data-layout="a"] .profile{left:20px;top:82px;width:262px}
+#game[data-layout="a"] .chat{left:20px;top:auto;bottom:90px;width:290px}
+#game[data-layout="a"] .chat .log{height:134px}
+#game[data-layout="a"] .chat.wide{width:540px}
+#game[data-layout="a"] .chat.wide .log{height:240px}
+#game[data-layout="a"] .mission{top:82px;right:20px;width:242px}
+#game[data-layout="a"] .map{left:318px;right:272px;top:90px;bottom:88px}
+#game[data-layout="a"] .mapcaption{left:334px;bottom:93px}
+#game[data-layout="a"] .zoneLabel{display:none}
+/* B: map-led command desk with a single information rail. */
+#game[data-layout="b"] .map{left:18px;right:410px;top:84px;bottom:92px}
+#game[data-layout="b"] .profile{left:auto;right:18px;top:82px;width:368px}
+#game[data-layout="b"] .profile #stats{display:grid;grid-template-columns:1fr 1fr;column-gap:15px}
+#game[data-layout="b"] .profile #stats .stat{margin:8px 0 4px}
+#game[data-layout="b"] .profile #stats .stat:nth-child(4n+1){grid-column:1;grid-row:auto}
+#game[data-layout="b"] .profile #stats .stat:nth-child(4n+3){grid-column:2;grid-row:auto}
+#game[data-layout="b"] .profile #stats .bar:nth-child(4n+2){grid-column:1;grid-row:auto}
+#game[data-layout="b"] .profile #stats .bar:nth-child(4n+4){grid-column:2;grid-row:auto}
+#game[data-layout="b"] .profile #stats{display:block}
+#game[data-layout="b"] .profile #stats .stat{margin:5px 0 3px}
+#game[data-layout="b"] .profile .portrait{width:46px;height:48px}
+#game[data-layout="b"] .profile .portrait svg{height:44px}
+#game[data-layout="b"] .profile .identity{margin-bottom:8px}
+#game[data-layout="b"] .profile .money{margin-top:10px!important;padding-top:8px!important}
+#game[data-layout="b"] .mission{right:18px;top:389px;width:368px;padding:13px 16px}
+#game[data-layout="b"] .mission h2{margin:0 0 5px}
+#game[data-layout="b"] .mission h3{display:inline-block;margin-right:12px}
+#game[data-layout="b"] .mission button{position:absolute;right:14px;top:13px;width:auto;margin:0;font-size:14px}
+#game[data-layout="b"] .chat{left:auto;right:18px;top:550px;bottom:88px;width:368px;padding:12px 14px;display:flex;flex-direction:column}
+#game[data-layout="b"] .chat .log{flex:1;height:auto;min-height:0}
+#game[data-layout="b"] .chat.wide{left:auto;right:18px;top:380px;width:650px}
+#game[data-layout="b"] .mapcaption{left:30px;bottom:92px}
+#game[data-layout="b"] .zoneLabel{display:none}
+/* C: conversation-first. Large permanent RP reading and composition pane, map alongside. */
+#game[data-layout="c"] .chat{left:20px;top:82px;bottom:90px;width:470px;display:flex;flex-direction:column;padding:20px}
+#game[data-layout="c"] .chat .log{flex:1;height:auto;min-height:0}
+#game[data-layout="c"] .chat .log p{margin:15px 0;line-height:1.65}
+#game[data-layout="c"] .chat.wide{width:700px}
+#game[data-layout="c"] .profile{top:82px;left:510px;right:20px;width:auto;display:flex;gap:22px;align-items:center;padding:12px 18px}
+#game[data-layout="c"] .profile .identity{width:180px;flex-shrink:0;margin:0}
+#game[data-layout="c"] .profile .portrait{width:48px;height:55px}
+#game[data-layout="c"] .profile .portrait svg{height:50px}
+#game[data-layout="c"] .profile #stats{flex:1;display:grid;grid-template-columns:repeat(4,1fr);gap:6px 13px}
+#game[data-layout="c"] .profile #stats .stat{grid-row:1;margin:0;white-space:nowrap}
+#game[data-layout="c"] .profile #stats .bar{grid-row:2}
+#game[data-layout="c"] .profile .money{margin:0!important;padding:0!important;border:0!important;display:flex!important;flex-direction:column;gap:5px;white-space:nowrap}
+#game[data-layout="c"] .map{left:510px;right:20px;top:188px;bottom:215px}
+#game[data-layout="c"] .mission{top:auto;left:510px;right:20px;bottom:90px;width:auto;height:110px;padding:14px 24px;display:grid;grid-template-columns:190px 1fr 170px;grid-template-rows:24px 29px 8px;gap:5px 20px;align-items:center}
+#game[data-layout="c"] .mission h2{grid-column:1;grid-row:1;margin:0}
+#game[data-layout="c"] .mission h3{grid-column:1;grid-row:2;margin:0}
+#game[data-layout="c"] .mission>.small{grid-column:1;grid-row:3;white-space:nowrap}
+#game[data-layout="c"] .mission .stat{grid-column:2;grid-row:2;margin:0}
+#game[data-layout="c"] .mission .bar{grid-column:2;grid-row:3}
+#game[data-layout="c"] .mission button{grid-column:3;grid-row:1 / 4;margin:0}
+#game[data-layout="c"] .mapcaption{left:526px;bottom:213px}
+#game[data-layout="c"] .zoneLabel{display:none}
+/* D: minimal game HUD, vertical menu rail, chat collapsible. */
+#game[data-layout="d"] nav{top:62px;left:0;right:auto;bottom:0;height:auto;width:156px;display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch;padding:24px 12px;gap:12px;border-top:0;border-right:1px solid #3c505c}
+#game[data-layout="d"] nav button,#game[data-layout="d"] nav .primary{width:100%;min-width:0;height:54px;font-size:15px}
+#game[data-layout="d"] nav .primary{order:-1}
+#game[data-layout="d"] .map{left:180px;right:24px;top:158px;bottom:35px}
+#game[data-layout="d"] .profile{top:78px;left:176px;right:24px;width:auto;padding:10px 18px;display:flex;gap:26px;align-items:center}
+#game[data-layout="d"] .profile .identity{width:190px;flex-shrink:0;margin:0}
+#game[data-layout="d"] .profile .portrait{width:50px;height:55px}
+#game[data-layout="d"] .profile .portrait svg{height:50px}
+#game[data-layout="d"] .profile #stats{display:grid;grid-template-columns:repeat(4,1fr);flex:1;gap:6px 24px}
+#game[data-layout="d"] .profile #stats .stat{grid-row:1;margin:0;white-space:nowrap}
+#game[data-layout="d"] .profile #stats .bar{grid-row:2}
+#game[data-layout="d"] .profile .money{margin:0!important;padding:0!important;border:0!important;gap:12px}
+#game[data-layout="d"] .mission{right:24px;top:177px;width:235px;background:#192730e8}
+#game[data-layout="d"] .chat{left:auto;right:24px;bottom:25px;width:370px;display:none}
+#game[data-layout="d"].showchat .chat{display:block}
+#game[data-layout="d"] .chat.wide{width:620px}
+#game[data-layout="d"] .chat .log{height:135px}
+#game[data-layout="d"] .chat.wide .log{height:260px}
+#game[data-layout="d"] .mapcaption{left:183px;bottom:25px}
+#game .chatToggle{display:none}
+#game[data-layout="d"] .chatToggle{display:block;position:absolute;right:24px;bottom:24px;z-index:8;background:#b9dbe5;color:#152630}
+#game[data-layout="d"].showchat .chat{bottom:80px}
+@media(max-width:650px){#compare{padding:9px 10px}#compare strong{font-size:14px}#compare .choices{grid-template-columns:repeat(2,1fr)}#compare .choice{min-height:36px;font-size:13px}#compare .description{font-size:12px}#compare .zoomtools button{font-size:12px;padding:5px 9px}}
+</style><div id="compare"><div class="comparehead"><strong>AFTER · PC 레이아웃 비교</strong><div class="zoomtools"><button id="zoomFit">맞춤</button><button id="zoomFull">확대</button></div></div><div class="choices"><button class="choice" data-layout="a" aria-pressed="true">A · 균형형 HUD</button><button class="choice" data-layout="b" aria-pressed="false">B · 탐사 관제형</button><button class="choice" data-layout="c" aria-pressed="false">C · RP 중심형</button><button class="choice" data-layout="d" aria-pressed="false">D · 미니멀 지도형</button></div><div id="description" class="description"></div></div><div id="viewport"><div id="scaled"><div id="game" data-layout="a"><header><div class="brand">AFTER.</div><span class="muted">생존자 거점</span><span style="color:#b0d4df" id="location">중앙광장</span><span class="right online">● 접속 중 8명</span><button data-open="개인 통신">통신</button><button data-open="설정">설정</button></header>
+<svg class="map" viewBox="165 10 1110 670" preserveAspectRatio="xMidYMid meet"><defs><pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#30444e" stroke-width=".65"/></pattern><radialGradient id="bg"><stop stop-color="#28434e"/><stop offset="1" stop-color="#10191f"/></radialGradient><pattern id="tiles" width="50" height="50" patternUnits="userSpaceOnUse"><path d="M50 0H0V50" stroke="#45616e" opacity=".5" fill="none"/></pattern></defs><rect width="1440" height="740" fill="url(#bg)"/><rect width="1440" height="740" fill="url(#grid)" opacity=".19"/><g stroke="#577582"><path d="M720 60L1200 300L720 615L240 300Z" fill="#1b303a" stroke-width="2"/><path d="M240 300V322L720 637L1200 322V300L720 615Z" fill="#14242c"/><path d="M720 84L1168 301L720 588L272 301Z" fill="#243b46"/><path d="M720 100L1140 301L720 571L300 301Z" fill="#223640" stroke-dasharray="6 7"/></g><g stroke="#7996a2" fill="none" opacity=".45"><path d="M480 193L960 454M960 193L480 454" stroke-width="40" opacity=".3"/><path d="M480 193L960 454M960 193L480 454" stroke-dasharray="9 9"/><path d="M720 101L1140 301L720 571L300 301Z"/></g><g id="facilities"></g><text x="720" y="38" text-anchor="middle" fill="#aac2cb" class="maptitle">거점 시설 배치도</text></svg>
+<div class="profile"><div class="identity"><div class="portrait"><svg viewBox="0 0 68 76" width="58"><circle cx="34" cy="24" r="13" fill="#809caa"/><path d="M8 69Q8 43 34 43T60 69Z" fill="#809caa"/></svg></div><div><span class="small" style="color:#a6d0db">첫 발자국</span><div class="name">이안</div><span class="small muted">E등급 · 탐사원</span></div></div><div id="stats"></div><div class="money" style="display:flex;justify-content:space-between;border-top:1px solid #3b505c;margin-top:22px;padding-top:16px"><span class="muted">보유 자금</span><b>1,250 CR</b></div></div>
+<div class="mission"><h2>현재 임무</h2><h3>물자 회수</h3><span class="muted small">E등급 · 외곽 주택가</span><div class="stat"><span>진행도</span><b>2 / 4</b></div><div class="bar"><span style="width:50%;background:#86bfc9"></span></div><button data-open="임무">임무 확인</button></div>
+<div class="chat" id="chat"><div class="chathead"><b id="chatTitle">중앙광장 RP</b><button id="expand">확대 ↗</button></div><div class="log" id="log"></div><form id="chatForm"><input id="msg" placeholder="RP 메시지 입력"><button>전송</button></form></div><div class="hint">시설을 클릭하여 이동할 수 있습니다.</div><nav><button data-open="캐릭터">캐릭터</button><button data-open="가방">가방</button><button data-open="상점">상점</button><button data-open="탐사 준비" class="primary">탐사 출발 →</button><button data-open="임무">임무</button><button data-open="캐릭터 검색">캐릭터 검색</button><button data-open="개인 통신">통신</button></nav><div class="mapcaption">시설을 선택하여 이동</div><button class="chatToggle" id="chatToggle">RP 채팅 열기</button><section id="window"><div class="winhead"><span id="winTitle"></span><button id="close" aria-label="닫기">×</button></div><div class="winbody" id="winBody"></div></section></div></div></div>
+<script>
+const $=id=>document.getElementById(id),ns='http://www.w3.org/2000/svg';const places=[['의료소',480,190,'#87baa7','진료 · 치료','medical'],['연구실',960,190,'#b1a0d2','오염 분석','lab'],['정비소',480,454,'#d0b68c','제작 · 수리','work'],['탐사 출입구',960,454,'#a9cbd8','지역 선택','gate'],['중앙광장',720,316,'#a4d4de','공개 RP','plaza']];const icons={medical:'<path d="M-23 -16L23 8M-23 8L23 -16" stroke-width="8"/>',lab:'<path d="M-36 -12V-58L0 -78L36 -58V-12L0 7Z M-36 -58L0 -38L36 -58M0 -38V7"/><ellipse cy="-37" rx="25" ry="12"/><path d="M0 -57L13 -37L0 -17L-13 -37Z"/>',work:'<path d="M-50 -6L-13 -24L24 -6L-13 12ZM-50 -6V22L-13 40L24 22V-6M-13 12V40M-13 -24V4L-50 22M-13 4L24 22M29 -7L47 -17L68 -5L48 7ZM29 -7V17L48 29L68 17V-5M48 7V29"/>',gate:'<path d="M-40 3V-56L0 -76L40 -56V3M-40 -56L0 -36L40 -56M0 -36V20M-16 -10L0 0L16 -10M-16 -24L0 -14L16 -24"/>',plaza:'<ellipse cy="-3" rx="48" ry="24"/><path d="M-16 -3V-72L0 -83L16 -72V-3L0 8Z M-16 -72L0 -62L16 -72M0 -62V8"/><ellipse cy="-73" rx="43" ry="18" stroke-dasharray="5 6"/><ellipse cy="-99" rx="29" ry="12" stroke-dasharray="4 5" opacity=".65"/>'};for(let [n,x,y,c,d,k] of places){let g=document.createElementNS(ns,'g');g.setAttribute('transform',`translate(${x} ${y})`);g.setAttribute('class','facility'+(n==='중앙광장'?' selected':''));g.dataset.room=n;g.setAttribute('aria-label',n+' 이동');g.setAttribute('role','button');g.setAttribute('tabindex','0');g.innerHTML=`<path d="M-113 0L0 -58L113 0L0 61Z" fill="#263b45" stroke="${c}" opacity=".9"/><path d="M-93 -4L0 44L93 -4V24L0 72L-93 24Z" fill="#1a303a" stroke="${c}"/><path class="roof" d="M-93 -4L0 -53L93 -4L0 44Z" fill="#304b58" stroke="${c}" stroke-width="1.5"/><g fill="none" stroke="${c}" stroke-width="1.8">${icons[k]}</g><rect class="siteplate" x="-100" y="76" width="200" height="61" rx="6" stroke="${c}"/><text class="sitetitle" x="0" y="102" text-anchor="middle">${n}</text><text class="sitedesc" x="0" y="125" text-anchor="middle">${d}</text>`;g.onclick=()=>go(n);g.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go(n)}};$('facilities').append(g)}
+$('stats').innerHTML=[['체력','92 / 100',92,'#85bca2'],['허기','76%',76,'#d3b57f'],['피로','23%',23,'#b0b2db'],['오염','8%',8,'#bda5d6']].map(([n,t,v,c])=>`<div class="stat"><span>${n}</span><b style="color:${c}">${t}</b></div><div class="bar"><span style="width:${v}%;background:${c}"></span></div>`).join('');let room='중앙광장';const history={중앙광장:[['레온','오늘은 어느 구역으로 갈 생각이지?'],['에델','아직 조사할 곳이 남아 있어.']]};function renderChat(){$('log').replaceChildren();for(const [n,t] of history[room]||[]){let p=document.createElement('p'),b=document.createElement('b');b.style.color='#a6d0db';b.textContent=n+'　';p.append(b,document.createTextNode(t));$('log').append(p)}if(!$('log').children.length)$('log').textContent='아직 대화가 없습니다.';$('log').scrollTop=$('log').scrollHeight}renderChat();function go(n){if(n==='탐사 출입구'){open('탐사 준비');return}room=n;document.querySelectorAll('.facility').forEach(g=>g.classList.toggle('selected',g.dataset.room===n));$('location').textContent=n;$('chatTitle').textContent=n+' RP';renderChat();open(n)}const data={'중앙광장':[['공개 RP','현재 장소의 대화창','RP 참여'],['거점 공지','신규 탐사 및 공동 임무','확인']],'의료소':[['상태 진단','체력 92 / 100','확인'],['치료 받기','체력 및 부상 회복','치료'],['공개 RP','의료소 채팅','RP 참여']],'연구실':[['표본 분석','미확인 표본 조사','확인'],['오염 기록','발견한 현상 확인','열기'],['공개 RP','연구실 채팅','RP 참여']],'정비소':[['장비 수리','장비 상태 확인','확인'],['장비 제작','재료와 제작법','제작'],['공개 RP','정비소 채팅','RP 참여']],'탐사 준비':[['E · 외곽 주택가','물자 회수','선택'],['D · 폐쇄된 마트','D등급 필요','잠김'],['C · 지하 의료시설','C등급 필요','잠김']],'캐릭터':[['능력치','근력 5 · 민첩 7 · 체력 5','확인'],['칭호','첫 발자국','변경'],['장비','탐사복 · 탐지기','확인']],'가방':[['식량 ×3','소모품','사용'],['식수 ×5','소모품','사용'],['금속 부품 ×8','제작 재료','상세']],'상점':[['식량','50 CR','구매'],['붕대','80 CR','구매']],'임무':[['물자 회수','2 / 4 완료','상세'],['일일 탐사','1 / 3 완료','상세']],'캐릭터 검색':[['레온','전투원','프로필'],['에델','연구원','프로필']],'개인 통신':[['레온','개인 통신','열기'],['에델','개인 통신','열기']],'설정':[['글자 크기','기본','변경'],['UI 배율','100%','변경']]};function open(n){$('winTitle').textContent=n;$('winBody').innerHTML=(data[n]||[]).map(([a,b,c])=>`<div class="entry"><div><b>${a}</b><p>${b}</p></div><button ${c==='잠김'?'disabled':''} data-action="${c}">${c}</button></div>`).join('')+'<p class="small muted">UI 배치 확인용 예시입니다.</p>';$('window').classList.add('open')}document.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>open(b.dataset.open));$('close').onclick=()=>$('window').classList.remove('open');document.addEventListener('keydown',e=>{if(e.key==='Escape')$('window').classList.remove('open')});$('expand').onclick=()=>{$('chat').classList.toggle('wide');$('expand').textContent=$('chat').classList.contains('wide')?'축소 ↙':'확대 ↗'};$('chatForm').onsubmit=e=>{e.preventDefault();if(!$('msg').value.trim())return;(history[room]??=[]).push(['이안',$('msg').value]);$('msg').value='';renderChat()};$('winBody').onclick=e=>{let b=e.target.closest('[data-action]');if(!b||b.disabled)return;if(b.dataset.action==='RP 참여'){$('window').classList.remove('open');$('chat').classList.add('wide');$('expand').textContent='축소 ↙'}else b.textContent='선택됨'};
+
+const game=$('game'),scaled=$('scaled'),viewport=$('viewport');
+const layoutNotes={a:'A · 캐릭터와 RP는 왼쪽, 임무는 오른쪽, 지도는 중앙. 공간 간 겹침을 줄인 균형형.',b:'B · 지도에 넓은 공간을 주고 상태·임무·RP를 오른쪽 한 줄에 정리한 관제형.',c:'C · 장문 RP를 위한 넓은 채팅창과 오른쪽 거점 지도. 정보는 위아래로 모아 놓은 커뮤니티형.',d:'D · 좌측 세로 메뉴와 상단 상태 표시. 필요할 때만 RP 창을 열어 지도에 집중하는 미니멀형.'};
+let zoom='fit';
+function fit(){const w=viewport.clientWidth||document.documentElement.clientWidth;const h=Math.max(250,window.innerHeight-$('compare').offsetHeight);let scale=Math.min(1,w/1440,h/810);if(zoom==='full')scale=Math.min(1,Math.max(.65,w/1440));scaled.style.width=1440*scale+'px';scaled.style.height=810*scale+'px';game.style.transform='scale('+scale+')';scaled.style.marginLeft=1440*scale>w?'0':'auto';scaled.style.marginRight=1440*scale>w?'0':'auto'}
+function chooseLayout(k){game.dataset.layout=k;game.classList.remove('showchat');$('chat').classList.remove('wide');$('expand').textContent='확대 ↗';$('window').classList.remove('open');$('chatToggle').textContent='RP 채팅 열기';$('description').textContent=layoutNotes[k];document.querySelectorAll('#compare .choice').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.layout===k)));fit()}
+document.querySelectorAll('#compare .choice').forEach(b=>b.addEventListener('click',()=>chooseLayout(b.dataset.layout)));
+$('zoomFit').onclick=()=>{zoom='fit';fit();viewport.scrollLeft=0};
+$('zoomFull').onclick=()=>{zoom='full';fit()};
+$('chatToggle').onclick=()=>{let on=game.classList.toggle('showchat');$('chatToggle').textContent=on?'RP 채팅 닫기':'RP 채팅 열기'};
+$('winBody').addEventListener('click',e=>{if(e.target.closest('[data-action="RP 참여"]')&&game.dataset.layout==='d'){game.classList.add('showchat');$('chatToggle').textContent='RP 채팅 닫기'}});
+window.addEventListener('resize',fit);chooseLayout('a');
+</script></html>
