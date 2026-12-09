@@ -6,7 +6,8 @@ const a='11111111-1111-4111-8111-111111111111', b='22222222-2222-4222-8222-22222
 let n=0; const newId=()=>`char-${++n}`;
 const act=(u,action,data={})=>advance(G,state,u,action,data,newId);
 assert.equal(act(a,'view').view.me,null);
-const char={name:'테스터',age:'24',gender:G.genders[0],job:G.jobs[0]};
+const char={name:'테스터',age:'24',gender:G.genders[0],job:G.jobs[0],sp_str:3,sp_agi:3,sp_vit:3,sp_int:2,sp_per:2,sp_tec:1,sp_wil:1};
+assert.throws(()=>act(a,'create',{name:'누락',age:'25',gender:G.genders[0],job:G.jobs[0]}));
 const c=act(a,'create',char).view.me;
 assert.equal(c.prologueDone,false);assert.throws(()=>act(a,'create',char));assert.throws(()=>act(a,'location',{location:'연구실'}));
 act(a,'prologueComplete');assert.equal(act(a,'view').view.me.prologueDone,true);

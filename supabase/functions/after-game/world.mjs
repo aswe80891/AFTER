@@ -8,6 +8,7 @@ export function advance(G, payload, account, action, data, newId) {
   if (!data || typeof data !== 'object' || Array.isArray(data)) throw Error('잘못된 행동 데이터');
   if (action === 'create') {
     if (id) throw Error('이미 계정에 캐릭터가 있습니다.');
+    G.allocation24(data);
     const c = newId();
     G.act(payload.state,c,'create',data); payload.state.players[c].prologueDone=false; payload.accounts[account]=c;
     return {view:G.view(payload.state,c),changed:true};
